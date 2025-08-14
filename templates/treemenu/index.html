@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load mptt_tags %}
+
+{% block title %}Content{{name}}{% endblock %}
+
+{% block content %}
+<main>
+    {% recursetree object_list %}
+        Проверка: URL страницы {{node.name}} - "{{slug}}"
+	{% endrecursetree %}
+</main>
+{% endblock %}
